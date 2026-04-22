@@ -1,0 +1,63 @@
+CREATE DATABASE IF NOT EXISTS atelier_db;
+USE atelier_db;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) UNIQUE NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    is_admin TINYINT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS services (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    price DECIMAL(10,2) NOT NULL,
+    category ENUM('remont', 'poshiv') DEFAULT 'remont',
+    image VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS cart (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    service_id INT NOT NULL,
+    quantity INT DEFAULT 1,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    total_price DECIMAL(10,2) NOT NULL,
+    status ENUM('new', 'processing', 'completed', 'cancelled') DEFAULT 'new',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS order_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    service_id INT NOT NULL,
+    quantity INT NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE
+);
+
+INSERT INTO users (username, email, password, is_admin) VALUES 
+('admin', 'admin@atelier.ru', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1);
+
+INSERT INTO services (name, description, price, category, image) VALUES
+('Укоротить брюки', 'Аккуратное укорачивание брюк с сохранением фабричного шва', 500.00, 'remont', 'bryuki.jpg'),
+('Замена молнии', 'Замена молнии на куртке, джинсах, платье', 700.00, 'remont', 'molnija.jpg'),
+('Ушить платье', 'Подгонка платья по фигуре', 800.00, 'remont', 'plate.jpg'),
+('Химчистка пальто', 'Профессиональная химчистка верхней одежды', 1500.00, 'remont', 'palto.jpg'),
+('Реставрация кожи', 'Восстановление кожаных изделий', 2000.00, 'remont', 'koza.jpg'),
+('Вышивка на заказ', 'Любая вышивка на одежде', 800.00, 'remont', 'vishivka.jpg'),
+('Пошив платья на заказ', 'Индивидуальный пошив платья по вашим меркам', 5000.00, 'poshiv', 'poshiv-platya.jpg'),
+('Пошив брюк', 'Классические брюки на заказ', 4000.00, 'poshiv', 'poshiv-bryuk.jpg'),
+('Пошив юбки', 'Юбка любой модели по вашим меркам', 3500.00, 'poshiv', 'poshiv-yubki.jpg');

@@ -1,0 +1,567 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(145deg, #f3ece4 0%, #e8ddd0 50%, #f3ece4 100%);
+    color: #4a3525;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    flex: 1;
+}
+
+/* ========== ШАПКА ========== */
+.header {
+    background: rgba(255, 248, 240, 0.97);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 15px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    border: 1px solid rgba(196, 162, 122, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 10px;
+    z-index: 1000;
+}
+
+.header h1 {
+    color: #b8956e;
+    font-size: 1.8em;
+    letter-spacing: 1px;
+}
+
+.nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #8b6946;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 40px;
+    transition: all 0.3s;
+    font-size: 15px;  /* было 14px */
+}
+
+@media (max-width: 768px) {
+    .nav a {
+        padding: 8px 14px;
+        font-size: 13px;  /* было 11px */
+    }
+}
+
+.nav a:hover {
+    background: #b8956e;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ========== ГЕРОЙ-БЛОК ========== */
+.hero {
+    background: linear-gradient(135deg, #ffffffcc, #f3ece4cc);
+    backdrop-filter: blur(5px);
+    border-radius: 35px;
+    padding: 60px 30px;
+    text-align: center;
+    margin-bottom: 50px;
+    border: 1px solid rgba(196, 162, 122, 0.4);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+}
+
+.hero h2 {
+    font-size: 2.3em;
+    color: #b8956e;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.2em;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    color: #6b5340;
+}
+
+/* ========== ПРЕИМУЩЕСТВА (3 карточки) ========== */
+.features {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    margin: 40px 0 50px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(5px);
+    padding: 25px 20px;
+    border-radius: 25px;
+    text-align: center;
+    transition: all 0.3s;
+    border: 1px solid rgba(196, 162, 122, 0.2);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    background: white;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    color: #b8956e;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.feature-card p {
+    color: #6b5340;
+    font-size: 0.9em;
+}
+
+/* ========== КАРТОЧКИ ТОВАРОВ ========== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.service-card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+    border: 1px solid rgba(196, 162, 122, 0.2);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.service-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.service-info {
+    padding: 20px;
+}
+
+.service-info h3 {
+    color: #b8956e;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.service-info p {
+    color: #6b5340;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+}
+
+.price {
+    font-size: 1.4em;
+    color: #c97e5a;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* ========== СТРАНИЦА "О НАС" - УВЕЛИЧЕННЫЙ ШРИФТ ========== */
+.about-content {
+    background: white;
+    border-radius: 30px;
+    padding: 45px;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.about-content h2 {
+    color: #b8956e;
+    font-size: 2.3em;
+    margin-bottom: 30px;
+    text-align: center;
+    border-bottom: 3px solid #f0e4d5;
+    padding-bottom: 20px;
+}
+
+.about-content h3 {
+    color: #b8956e;
+    margin: 35px 0 20px 0;
+    font-size: 1.7em;
+    padding-left: 15px;
+    border-left: 5px solid #b8956e;
+}
+
+.about-content p {
+    line-height: 1.9;
+    color: #4a3525;
+    margin-bottom: 18px;
+    font-size: 1.05em;
+}
+
+.about-content ul, .about-content ol {
+    margin: 20px 0 20px 30px;
+}
+
+.about-content li {
+    line-height: 1.9;
+    color: #4a3525;
+    margin-bottom: 10px;
+    font-size: 1.05em;
+}
+
+.about-content strong {
+    color: #c97e5a;
+}
+
+/* ========== КОРЗИНА ========== */
+.cart-table {
+    width: 100%;
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.cart-table th {
+    background: #f8f2ea;
+    color: #b8956e;
+    padding: 15px;
+    text-align: left;
+    font-size: 1em;
+}
+
+.cart-table td {
+    padding: 15px;
+    border-bottom: 1px solid #f0e4d5;
+    font-size: 0.95em;
+}
+
+.cart-table input {
+    padding: 8px 12px;
+    border-radius: 30px;
+    border: 1px solid #e8d9cc;
+    width: 70px;
+    text-align: center;
+}
+
+.cart-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* ========== ФОРМЫ (ВХОД/РЕГИСТРАЦИЯ) ========== */
+.form-container {
+    max-width: 500px;
+    margin: 50px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+.form-container h2 {
+    color: #b8956e;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #b8956e;
+    font-size: 1em;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid #e8d9cc;
+    border-radius: 50px;
+    font-size: 16px;
+    background: #fefcf9;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #b8956e;
+    box-shadow: 0 0 0 3px rgba(184, 149, 110, 0.1);
+}
+
+/* ========== КНОПКИ ========== */
+.btn {
+    display: inline-block;
+    background: #b8956e;
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #c97e5a;
+    transform: scale(1.02);
+}
+
+.btn-danger {
+    background: #c97e5a;
+}
+
+.btn-danger:hover {
+    background: #b5623c;
+}
+
+.btn-success {
+    background: #8ba888;
+}
+
+.btn-block {
+    width: 100%;
+    display: block;
+    text-align: center;
+}
+
+/* ========== ФУТЕР ========== */
+.footer {
+    background: rgba(255, 248, 240, 0.95);
+    border-top: 1px solid rgba(196, 162, 122, 0.3);
+    padding: 40px 20px 25px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-section h4 {
+    color: #b8956e;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.footer-section p, .footer-section a {
+    color: #8b6946;
+    line-height: 1.8;
+    text-decoration: none;
+}
+
+/* ========== АДАПТИВ ДЛЯ МОБИЛЬНЫХ ========== */
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+    
+    .header {
+        flex-direction: column;
+        text-align: center;
+        border-radius: 20px;
+        padding: 12px 15px;
+        top: 0;
+    }
+    
+    .header h1 {
+        font-size: 1.4em;
+    }
+    
+    .nav {
+        justify-content: center;
+        gap: 6px;
+    }
+    
+    .nav a {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+    
+    .hero {
+        padding: 30px 20px;
+        border-radius: 25px;
+    }
+    
+    .hero h2 {
+        font-size: 1.5em;
+    }
+    
+    .hero p {
+        font-size: 0.95em;
+    }
+    
+    .features {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .feature-card {
+        min-width: auto;
+        padding: 18px;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    /* О нас на мобильных - увеличенный шрифт */
+    .about-content {
+        padding: 20px;
+    }
+    
+    .about-content h2 {
+        font-size: 1.6em;
+    }
+    
+    .about-content h3 {
+        font-size: 1.3em;
+        margin: 25px 0 15px 0;
+    }
+    
+    .about-content p, .about-content li {
+        font-size: 0.95em;
+        line-height: 1.7;
+    }
+    
+    /* Корзина на мобильных */
+    .cart-table thead {
+        display: none;
+    }
+    
+    .cart-table tr {
+        display: block;
+        margin-bottom: 20px;
+        border: 1px solid #f0e4d5;
+        border-radius: 20px;
+        padding: 15px;
+        background: white;
+    }
+    
+    .cart-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border: none;
+    }
+    
+    .cart-table td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #b8956e;
+        width: 40%;
+        font-size: 0.9em;
+    }
+    
+    .cart-table input {
+        width: 60px;
+    }
+    
+    .cart-actions {
+        flex-direction: column;
+    }
+    
+    .cart-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Формы на мобильных */
+    .form-container {
+        margin: 20px 15px;
+        padding: 25px;
+    }
+    
+    .form-container h2 {
+        font-size: 1.5em;
+    }
+    
+    .form-group input {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h2 {
+        font-size: 1.2em;
+    }
+    
+    .hero p {
+        font-size: 0.85em;
+    }
+    
+    .service-info h3 {
+        font-size: 1.1em;
+    }
+    
+    .about-content h2 {
+        font-size: 1.4em;
+    }
+    
+    .about-content h3 {
+        font-size: 1.2em;
+    }
+    
+    .about-content p, .about-content li {
+        font-size: 0.9em;
+    }
+}
